@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Demostración interactiva del laboratorio CodeQL, Copilot Autofix y Semgrep del Grupo 3"
+    />
+    <title>Demostración CodeQL y Copilot Autofix</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#demostracion">Ir a la demostración</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Inicio de la demostración">
+          <span class="brand-mark" aria-hidden="true">QL</span>
+          <span>Grupo 3</span>
+        </a>
+        <nav aria-label="Contenido principal">
+          <a href="#comparacion">Comparación</a>
+          <a href="#demostracion">Pruebas</a>
+          <a href="#resultados">Resultados</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="context">Seguridad y Protección Informática</p>
+          <h1 id="hero-title">De una alerta crítica a una corrección verificada</h1>
+          <p class="hero-summary">
+            Esta página reproduce el caso principal del laboratorio: una entrada HTTP llegaba a una
+            consulta SQL, CodeQL siguió el recorrido y Copilot Autofix propuso separar el comando del dato.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#demostracion">Iniciar demostración</a>
+            <a
+              class="secondary-link"
+              href="https://github.com/ChethhSito/CodeQL_Copilot"
+              target="_blank"
+              rel="noreferrer"
+            >Abrir repositorio</a>
+          </div>
+        </div>
+
+        <div class="finding-summary" aria-label="Resumen del caso">
+          <div>
+            <span class="finding-number">6</span>
+            <span>alertas iniciales</span>
+          </div>
+          <div>
+            <span class="finding-number">3</span>
+            <span>problemas únicos</span>
+          </div>
+          <div>
+            <span class="finding-number">3</span>
+            <span>alertas corregidas</span>
+          </div>
+          <p>Las tres alertas de <code>eval</code> permanecen abiertas por diseño.</p>
+        </div>
+      </section>
+
+      <section class="system-status" aria-live="polite" aria-label="Estado del laboratorio">
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <strong id="status-title">Comprobando el laboratorio</strong>
+        <span id="status-detail">Consultando el endpoint de salud</span>
+        <button class="text-button" id="refresh-status" type="button">Comprobar de nuevo</button>
+      </section>
+
+      <section class="comparison-section" id="comparacion" aria-labelledby="comparison-title">
+        <div class="section-heading">
+          <h2 id="comparison-title">La corrección principal</h2>
+          <p>El valor externo dejó de formar parte del texto SQL.</p>
+        </div>
+
+        <div class="code-comparison">
+          <article class="code-version vulnerable">
+            <div class="code-heading">
+              <h3>Antes</h3>
+              <span>SQL concatenado</span>
+            </div>
+            <pre><code>const sql =
+  "SELECT ... WHERE category = '" +
+  category +
+  "' ORDER BY name";
+
+await pool.query(sql);</code></pre>
+            <p>La entrada podía modificar la estructura de la consulta.</p>
+          </article>
+
+          <div class="change-marker" aria-hidden="true">
+            <span>Autofix</span>
+          </div>
+
+          <article class="code-version corrected">
+            <div class="code-heading">
+              <h3>Después</h3>
+              <span>Consulta parametrizada</span>
+            </div>
+            <pre><code>const sql =
+  "SELECT ... WHERE category = $1" +
+  " ORDER BY name";
+
+await pool.query(sql, [category]);</code></pre>
+            <p>PostgreSQL recibe la categoría como dato asociado a <code>$1</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-section" id="demostracion" aria-labelledby="demo-title">
+        <div class="section-heading">
+          <h2 id="demo-title">Demostración en tres pasos</h2>
+          <p>Ejecuta el límite de solicitudes al final.</p>
+        </div>
+
+        <ol class="demo-steps">
+          <li class="demo-step">
+            <div class="step-intro">
+              <span class="step-number">1</span>
+              <div>
+                <h3>Consulta normal</h3>
+                <p>Busca la categoría <code>perifericos</code> en PostgreSQL.</p>
+              </div>
+            </div>
+            <button class="action-button" id="run-normal" type="button">Consultar productos</button>
+            <div class="result-panel" id="normal-result" aria-live="polite">
+              <p class="result-placeholder">Aquí aparecerán el teclado y el mouse.</p>
+            </div>
+          </li>
+
+          <li class="demo-step">
+            <div class="step-intro">
+              <span class="step-number">2</span>
+              <div>
+                <h3>Entrada que antes era peligrosa</h3>
+                <p>Envía <code>perifericos' OR '1'='1</code> como una categoría.</p>
+              </div>
+            </div>
+            <button class="action-button" id="run-protected" type="button">Probar consulta protegida</button>
+            <div class="result-panel" id="protected-result" aria-live="polite">
+              <p class="result-placeholder">El resultado seguro debe contener cero productos.</p>
+            </div>
+          </li>
+
+          <li class="demo-step rate-step">
+            <div class="step-intro">
+              <span class="step-number">3</span>
+              <div>
+                <h3>Límite de solicitudes</h3>
+                <p>Envía solicitudes hasta recibir el código HTTP 429.</p>
+              </div>
+            </div>
+            <button class="action-button danger-action" id="run-limit" type="button">Ejecutar prueba final</button>
+            <div class="result-panel" id="limit-result" aria-live="polite">
+              <p class="result-placeholder">El contador incluye las consultas realizadas en los pasos anteriores.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="results-section" id="resultados" aria-labelledby="results-title">
+        <div class="section-heading">
+          <h2 id="results-title">Resultado del laboratorio</h2>
+          <p>CodeQL aportó contexto semántico y Semgrep una comprobación rápida basada en reglas locales.</p>
+        </div>
+
+        <div class="result-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Hallazgo</th>
+                <th scope="col">Antes</th>
+                <th scope="col">Después</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SQL injection en CodeQL</td>
+                <td><span class="state state-open">Abierto</span></td>
+                <td><span class="state state-fixed">Corregido</span></td>
+              </tr>
+              <tr>
+                <td>SQL concatenado en Semgrep</td>
+                <td><span class="state state-open">Abierto</span></td>
+                <td><span class="state state-fixed">Corregido</span></td>
+              </tr>
+              <tr>
+                <td>Falta de rate limiting</td>
+                <td><span class="state state-open">Abierto</span></td>
+                <td><span class="state state-fixed">Corregido</span></td>
+              </tr>
+              <tr>
+                <td>Caso académico de eval</td>
+                <td><span class="state state-open">Abierto</span></td>
+                <td><span class="state state-design">Abierto por diseño</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="closing-note">
+          <strong>Conclusión de la demo</strong>
+          <p>
+            Autofix preparó el cambio, pero el equipo decidió si era aceptable mediante el diff, las pruebas
+            y un nuevo análisis de seguridad.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Grupo 3 · Universidad Ricardo Palma · Trabajo final de Seguridad y Protección Informática</p>
+    </footer>
+  </body>
+</html>

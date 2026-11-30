@@ -23,7 +23,7 @@ que CodeQL y Semgrep lo detecten.
 
 - Node.js 20 o superior.
 - Git y una cuenta de GitHub con permiso para configurar Actions.
-- Docker, solo si se desea levantar PostgreSQL para la demostración interactiva.
+- Docker o Podman, solo si se desea levantar PostgreSQL para la demostración interactiva.
 - Un repositorio público, o GitHub Code Security habilitado si es privado.
 
 ## Ejecución local
@@ -48,6 +48,23 @@ Para levantar la aplicación con PostgreSQL:
 docker compose up -d
 npm start
 ```
+
+Con Podman en Windows, usando el contenedor creado para el laboratorio y el
+puerto `5433`:
+
+```powershell
+podman start codeql-postgres
+$env:DATABASE_URL="postgresql://lab_user:lab_password@127.0.0.1:5433/codeql_lab"
+npm start
+```
+
+Después abra `http://localhost:3000`. La página compara el código vulnerable
+con la corrección y permite ejecutar la demostración en este orden:
+
+1. Consulta normal: devuelve el teclado y el mouse.
+2. Entrada que antes era peligrosa: devuelve cero productos porque el SQL está
+   parametrizado.
+3. Límite de solicitudes: termina con HTTP 429. Ejecútelo al final.
 
 Prueba funcional sin carga ofensiva:
 

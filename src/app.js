@@ -1,5 +1,6 @@
 const express = require("express");
 const RateLimit = require("express-rate-limit");
+const path = require("path");
 
 /**
  * Crea la aplicación con una conexión inyectable para poder probar el flujo
@@ -8,6 +9,7 @@ const RateLimit = require("express-rate-limit");
 function createApp(pool) {
   const app = express();
   app.use(express.json());
+  app.use(express.static(path.join(__dirname, "..", "public")));
 
   // Evita que un cliente sature los endpoints del laboratorio con solicitudes.
   const limiter = RateLimit({
