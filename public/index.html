@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Demostración interactiva del laboratorio CodeQL, Copilot Autofix y Semgrep del Grupo 3"
+      content="Demostración completa de CodeQL, Copilot Autofix y Semgrep del Grupo 3"
     />
-    <title>Demostración CodeQL y Copilot Autofix</title>
+    <title>Demo completa · CodeQL y Copilot Autofix</title>
     <link rel="stylesheet" href="/styles.css" />
     <script src="/demo.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#demostracion">Ir a la demostración</a>
+    <a class="skip-link" href="#recorrido">Ir al recorrido de siete puntos</a>
 
     <header class="site-header">
       <div class="header-inner">
@@ -21,9 +21,9 @@
           <span>Grupo 3</span>
         </a>
         <nav aria-label="Contenido principal">
-          <a href="#comparacion">Comparación</a>
-          <a href="#demostracion">Pruebas</a>
-          <a href="#resultados">Resultados</a>
+          <a href="#recorrido">7 requisitos</a>
+          <a href="#validacion">Prueba local</a>
+          <a href="#metricas">Métricas</a>
         </nav>
       </div>
     </header>
@@ -31,14 +31,15 @@
     <main id="inicio">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="context">Seguridad y Protección Informática</p>
-          <h1 id="hero-title">De una alerta crítica a una corrección verificada</h1>
+          <p class="context">Trabajo final · CodeQL + Copilot Autofix</p>
+          <h1 id="hero-title">Los siete puntos del encargo, en una sola ruta</h1>
           <p class="hero-summary">
-            Esta página reproduce el caso principal del laboratorio: una entrada HTTP llegaba a una
-            consulta SQL, CodeQL siguió el recorrido y Copilot Autofix propuso separar el comando del dato.
+            La demostración principal ocurre en GitHub: CodeQL analiza, una consulta QL propia detecta
+            <code>eval</code>, Copilot Autofix propone el parche y Semgrep aporta una revisión rápida. Esta
+            página reúne la explicación, las evidencias y la validación local.
           </p>
           <div class="hero-actions">
-            <a class="primary-link" href="#demostracion">Iniciar demostración</a>
+            <a class="primary-link" href="#recorrido">Comenzar por el punto 1</a>
             <a
               class="secondary-link"
               href="https://github.com/ChethhSito/CodeQL_Copilot"
@@ -48,173 +49,267 @@
           </div>
         </div>
 
-        <div class="finding-summary" aria-label="Resumen del caso">
-          <div>
-            <span class="finding-number">6</span>
-            <span>alertas iniciales</span>
+        <aside class="assignment-summary" aria-label="Estado de cumplimiento">
+          <div class="assignment-score">
+            <span>7/7</span>
+            <strong>puntos implementados</strong>
           </div>
-          <div>
-            <span class="finding-number">3</span>
-            <span>problemas únicos</span>
-          </div>
-          <div>
-            <span class="finding-number">3</span>
-            <span>alertas corregidas</span>
-          </div>
-          <p>Las tres alertas de <code>eval</code> permanecen abiertas por diseño.</p>
-        </div>
+          <ul>
+            <li><span>GitHub</span> configuración, Actions y Autofix</li>
+            <li><span>Repositorio</span> query QL y reglas Semgrep</li>
+            <li><span>Esta página</span> evidencias, métricas y prueba local</li>
+          </ul>
+        </aside>
       </section>
 
-      <section class="system-status" aria-live="polite" aria-label="Estado del laboratorio">
+      <section class="system-status" aria-live="polite" aria-label="Estado del laboratorio local">
         <span class="status-dot" id="status-dot" aria-hidden="true"></span>
-        <strong id="status-title">Comprobando el laboratorio</strong>
+        <strong id="status-title">Comprobando el laboratorio local</strong>
         <span id="status-detail">Consultando el endpoint de salud</span>
         <button class="text-button" id="refresh-status" type="button">Comprobar de nuevo</button>
       </section>
 
-      <section class="comparison-section" id="comparacion" aria-labelledby="comparison-title">
+      <section class="journey-section" id="recorrido" aria-labelledby="journey-title">
         <div class="section-heading">
-          <h2 id="comparison-title">La corrección principal</h2>
-          <p>El valor externo dejó de formar parte del texto SQL.</p>
+          <h2 id="journey-title">Demo oficial: siete puntos</h2>
+          <p>Cada punto indica qué se implementó, dónde está y qué se debe mostrar durante la exposición.</p>
         </div>
 
-        <div class="code-comparison">
-          <article class="code-version vulnerable">
-            <div class="code-heading">
-              <h3>Antes</h3>
-              <span>SQL concatenado</span>
-            </div>
-            <pre><code>const sql =
-  "SELECT ... WHERE category = '" +
-  category +
-  "' ORDER BY name";
+        <ol class="official-demo">
+          <li class="requirement-step" id="punto-1">
+            <div class="requirement-number" aria-hidden="true">1</div>
+            <article class="requirement-content">
+              <header class="requirement-header">
+                <div><p class="requirement-label">Configuración</p><h3>CodeQL en el repositorio de prueba</h3></div>
+                <span class="completion-badge">Cumplido</span>
+              </header>
+              <p>
+                El workflow se activa con cada <code>push</code> y pull request a <code>main</code>. Analiza
+                JavaScript, ejecuta las pruebas y publica los resultados en Code scanning.
+              </p>
+              <div class="evidence-grid compact-evidence">
+                <pre><code>uses: github/codeql-action/init@v4
+with:
+  languages: javascript-typescript
+  config-file: ./.github/codeql/codeql-config.yml</code></pre>
+                <div class="evidence-note">
+                  <strong>Dónde mostrarlo</strong>
+                  <p>GitHub → Actions → CodeQL, y el archivo del workflow.</p>
+                  <a href="https://github.com/ChethhSito/CodeQL_Copilot/blob/main/.github/workflows/codeql.yml" target="_blank" rel="noreferrer">Ver workflow CodeQL</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="requirement-step" id="punto-2">
+            <div class="requirement-number" aria-hidden="true">2</div>
+            <article class="requirement-content">
+              <header class="requirement-header">
+                <div><p class="requirement-label">Lenguaje QL</p><h3>Query personalizada para detectar <code>eval</code></h3></div>
+                <span class="completion-badge">Cumplido</span>
+              </header>
+              <p>
+                La consulta creada por el grupo busca llamadas cuyo nombre de función sea <code>eval</code>.
+                La alerta se conserva abierta por diseño para poder enseñarla.
+              </p>
+              <div class="evidence-grid compact-evidence">
+                <pre><code>import javascript
+
+from CallExpr call
+where call.getCalleeName() = "eval"
+select call,
+  "Se ejecuta texto mediante eval"</code></pre>
+                <div class="evidence-note">
+                  <strong>Dónde mostrarlo</strong>
+                  <p><code>codeql/DangerousEval.ql</code> y la alerta “Uso de eval en JavaScript”.</p>
+                  <a href="https://github.com/ChethhSito/CodeQL_Copilot/blob/main/codeql/DangerousEval.ql" target="_blank" rel="noreferrer">Ver query del grupo</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="requirement-step" id="punto-3">
+            <div class="requirement-number" aria-hidden="true">3</div>
+            <article class="requirement-content">
+              <header class="requirement-header">
+                <div><p class="requirement-label">Ejecución automática</p><h3>Análisis mediante GitHub Actions</h3></div>
+                <span class="completion-badge">Cumplido</span>
+              </header>
+              <p>
+                Actions descarga el código, crea la base de datos de CodeQL, ejecuta consultas estándar y
+                personalizadas, y carga las alertas en GitHub Security.
+              </p>
+              <div class="pipeline" aria-label="Flujo de ejecución de CodeQL">
+                <span>Push o PR</span><b aria-hidden="true">›</b><span>GitHub Actions</span><b aria-hidden="true">›</b><span>Base CodeQL</span><b aria-hidden="true">›</b><span>Code scanning</span>
+              </div>
+              <figure class="evidence-figure">
+                <img src="/evidencias/01-alertas-iniciales.png" alt="Seis alertas iniciales publicadas en GitHub Code scanning" loading="lazy" />
+                <figcaption>Evidencia inicial: cuatro alertas de CodeQL y dos de Semgrep.</figcaption>
+              </figure>
+              <a class="evidence-link" href="https://github.com/ChethhSito/CodeQL_Copilot/actions" target="_blank" rel="noreferrer">Abrir ejecuciones de Actions</a>
+            </article>
+          </li>
+
+          <li class="requirement-step" id="punto-4">
+            <div class="requirement-number" aria-hidden="true">4</div>
+            <article class="requirement-content">
+              <header class="requirement-header">
+                <div><p class="requirement-label">Remediación</p><h3>Copilot Autofix genera un parche revisable</h3></div>
+                <span class="completion-badge">Cumplido</span>
+              </header>
+              <p>
+                Autofix propuso reemplazar el SQL concatenado por un parámetro <code>$1</code>. El grupo
+                revisó el diff, agregó una prueba y confirmó el cambio mediante un pull request.
+              </p>
+              <figure class="evidence-figure featured-evidence">
+                <img src="/evidencias/04-copilot-autofix.png" alt="Diff generado por Copilot Autofix para parametrizar la consulta SQL" loading="lazy" />
+                <figcaption>El dato <code>category</code> deja de modificar la estructura de la consulta.</figcaption>
+              </figure>
+
+              <div class="code-comparison" aria-label="Comparación del parche">
+                <article class="code-version vulnerable">
+                  <div class="code-heading"><h4>Antes</h4><span>SQL concatenado</span></div>
+                  <pre><code>const sql =
+  "SELECT ... category = '" +
+  category + "'";
 
 await pool.query(sql);</code></pre>
-            <p>La entrada podía modificar la estructura de la consulta.</p>
-          </article>
-
-          <div class="change-marker" aria-hidden="true">
-            <span>Autofix</span>
-          </div>
-
-          <article class="code-version corrected">
-            <div class="code-heading">
-              <h3>Después</h3>
-              <span>Consulta parametrizada</span>
-            </div>
-            <pre><code>const sql =
-  "SELECT ... WHERE category = $1" +
-  " ORDER BY name";
+                </article>
+                <div class="change-marker" aria-hidden="true"><span>Autofix</span></div>
+                <article class="code-version corrected">
+                  <div class="code-heading"><h4>Después</h4><span>Consulta parametrizada</span></div>
+                  <pre><code>const sql =
+  "SELECT ... category = $1";
 
 await pool.query(sql, [category]);</code></pre>
-            <p>PostgreSQL recibe la categoría como dato asociado a <code>$1</code>.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="demo-section" id="demostracion" aria-labelledby="demo-title">
-        <div class="section-heading">
-          <h2 id="demo-title">Demostración en tres pasos</h2>
-          <p>Ejecuta el límite de solicitudes al final.</p>
-        </div>
-
-        <ol class="demo-steps">
-          <li class="demo-step">
-            <div class="step-intro">
-              <span class="step-number">1</span>
-              <div>
-                <h3>Consulta normal</h3>
-                <p>Busca la categoría <code>perifericos</code> en PostgreSQL.</p>
+                </article>
               </div>
-            </div>
-            <button class="action-button" id="run-normal" type="button">Consultar productos</button>
-            <div class="result-panel" id="normal-result" aria-live="polite">
-              <p class="result-placeholder">Aquí aparecerán el teclado y el mouse.</p>
-            </div>
+
+              <figure class="evidence-figure slim-evidence">
+                <img src="/evidencias/04-validacion-pr.png" alt="Pull request con los cuatro controles de seguridad aprobados" loading="lazy" />
+                <figcaption>Validación posterior: CodeQL, Semgrep y sus resultados de code scanning aprobaron.</figcaption>
+              </figure>
+              <a class="evidence-link" href="https://github.com/ChethhSito/CodeQL_Copilot/pull/1" target="_blank" rel="noreferrer">Abrir pull request del Autofix</a>
+            </article>
           </li>
 
-          <li class="demo-step">
-            <div class="step-intro">
-              <span class="step-number">2</span>
-              <div>
-                <h3>Entrada que antes era peligrosa</h3>
-                <p>Envía <code>perifericos' OR '1'='1</code> como una categoría.</p>
+          <li class="requirement-step" id="punto-5">
+            <div class="requirement-number" aria-hidden="true">5</div>
+            <article class="requirement-content">
+              <header class="requirement-header">
+                <div><p class="requirement-label">Comparación</p><h3>CodeQL frente a Semgrep</h3></div>
+                <span class="completion-badge">Cumplido</span>
+              </header>
+              <div class="result-table-wrap">
+                <table class="comparison-table">
+                  <thead><tr><th>Criterio</th><th>CodeQL</th><th>Semgrep</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Método</th><td>Análisis semántico y flujo de datos</td><td>Patrones sintácticos</td></tr>
+                    <tr><th scope="row">Ventaja</th><td>Explica el recorrido fuente–destino</td><td>Respuesta rápida y reglas simples</td></tr>
+                    <tr><th scope="row">Tiempo inicial medido</th><td>96 segundos</td><td>38 segundos</td></tr>
+                    <tr><th scope="row">Tiempo final medido</th><td>93 segundos</td><td>25 segundos</td></tr>
+                    <tr><th scope="row">SQL vulnerable</th><td>Detectado</td><td>Detectado</td></tr>
+                  </tbody>
+                </table>
               </div>
-            </div>
-            <button class="action-button" id="run-protected" type="button">Probar consulta protegida</button>
-            <div class="result-panel" id="protected-result" aria-live="polite">
-              <p class="result-placeholder">El resultado seguro debe contener cero productos.</p>
-            </div>
+              <p class="interpretation"><strong>Lectura correcta:</strong> Semgrep fue más rápido en estas ejecuciones; CodeQL entregó mayor contexto sobre cómo llegó el dato HTTP hasta la consulta SQL.</p>
+            </article>
           </li>
 
-          <li class="demo-step rate-step">
-            <div class="step-intro">
-              <span class="step-number">3</span>
-              <div>
-                <h3>Límite de solicitudes</h3>
-                <p>Envía solicitudes hasta recibir el código HTTP 429.</p>
+          <li class="requirement-step" id="punto-6">
+            <div class="requirement-number" aria-hidden="true">6</div>
+            <article class="requirement-content">
+              <header class="requirement-header">
+                <div><p class="requirement-label">Cobertura combinada</p><h3>Pipeline Semgrep + CodeQL</h3></div>
+                <span class="completion-badge">Cumplido</span>
+              </header>
+              <p>
+                Los dos workflows se ejecutan sobre los mismos cambios. Semgrep genera SARIF y CodeQL
+                publica su análisis; GitHub reúne ambos resultados en Code scanning.
+              </p>
+              <div class="combined-pipeline" aria-label="Pipeline combinado">
+                <div class="pipeline-source">Código enviado</div>
+                <div class="pipeline-branches">
+                  <div><strong>Semgrep</strong><span>Reglas locales · velocidad</span></div>
+                  <div><strong>CodeQL</strong><span>Data-flow · profundidad</span></div>
+                </div>
+                <div class="pipeline-destination">SARIF + Code scanning</div>
               </div>
-            </div>
-            <button class="action-button danger-action" id="run-limit" type="button">Ejecutar prueba final</button>
-            <div class="result-panel" id="limit-result" aria-live="polite">
-              <p class="result-placeholder">El contador incluye las consultas realizadas en los pasos anteriores.</p>
-            </div>
+              <div class="workflow-links">
+                <a href="https://github.com/ChethhSito/CodeQL_Copilot/blob/main/.github/workflows/semgrep.yml" target="_blank" rel="noreferrer">Workflow Semgrep</a>
+                <a href="https://github.com/ChethhSito/CodeQL_Copilot/blob/main/.github/workflows/codeql.yml" target="_blank" rel="noreferrer">Workflow CodeQL</a>
+                <a href="https://github.com/ChethhSito/CodeQL_Copilot/security/code-scanning" target="_blank" rel="noreferrer">Resultados combinados</a>
+              </div>
+            </article>
+          </li>
+
+          <li class="requirement-step" id="punto-7">
+            <div class="requirement-number" aria-hidden="true">7</div>
+            <article class="requirement-content" id="metricas">
+              <header class="requirement-header">
+                <div><p class="requirement-label">Resultados medidos</p><h3>Métricas de detección y tiempo</h3></div>
+                <span class="completion-badge">Cumplido</span>
+              </header>
+              <div class="metric-strip" aria-label="Resumen de métricas">
+                <div><strong>6</strong><span>alertas iniciales</span></div>
+                <div><strong>3</strong><span>alertas corregidas</span></div>
+                <div><strong>96 s</strong><span>CodeQL inicial</span></div>
+                <div><strong>38 s</strong><span>Semgrep inicial</span></div>
+              </div>
+              <p>
+                Las tres alertas restantes corresponden al caso académico de <code>eval</code>: una query
+                propia de CodeQL, una consulta estándar de CodeQL y una regla de Semgrep.
+              </p>
+              <figure class="evidence-figure">
+                <img src="/evidencias/07-alertas-corregidas.png" alt="Tres alertas cerradas como corregidas en GitHub Code scanning" loading="lazy" />
+                <figcaption>SQL injection, SQL concatenado y falta de rate limiting quedaron corregidos.</figcaption>
+              </figure>
+              <a class="evidence-link" href="https://github.com/ChethhSito/CodeQL_Copilot/blob/main/docs/RESULTADOS_FINALES.md" target="_blank" rel="noreferrer">Ver tabla completa de resultados</a>
+            </article>
           </li>
         </ol>
       </section>
 
-      <section class="results-section" id="resultados" aria-labelledby="results-title">
+      <section class="demo-section" id="validacion" aria-labelledby="validation-title">
         <div class="section-heading">
-          <h2 id="results-title">Resultado del laboratorio</h2>
-          <p>CodeQL aportó contexto semántico y Semgrep una comprobación rápida basada en reglas locales.</p>
+          <h2 id="validation-title">Validación local del parche</h2>
+          <p>Estos tres ensayos no reemplazan los siete puntos: comprueban que la contramedida funciona.</p>
+        </div>
+        <div class="validation-explainer">
+          <strong>Úsalo después de mostrar Copilot Autofix.</strong>
+          <p>Primero se enseña la evidencia en GitHub; luego esta parte demuestra en vivo el comportamiento del código corregido.</p>
         </div>
 
-        <div class="result-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Hallazgo</th>
-                <th scope="col">Antes</th>
-                <th scope="col">Después</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>SQL injection en CodeQL</td>
-                <td><span class="state state-open">Abierto</span></td>
-                <td><span class="state state-fixed">Corregido</span></td>
-              </tr>
-              <tr>
-                <td>SQL concatenado en Semgrep</td>
-                <td><span class="state state-open">Abierto</span></td>
-                <td><span class="state state-fixed">Corregido</span></td>
-              </tr>
-              <tr>
-                <td>Falta de rate limiting</td>
-                <td><span class="state state-open">Abierto</span></td>
-                <td><span class="state state-fixed">Corregido</span></td>
-              </tr>
-              <tr>
-                <td>Caso académico de eval</td>
-                <td><span class="state state-open">Abierto</span></td>
-                <td><span class="state state-design">Abierto por diseño</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ol class="demo-steps">
+          <li class="demo-step">
+            <div class="step-intro"><span class="step-number">A</span><div><h3>Consulta normal</h3><p>Busca <code>perifericos</code> en PostgreSQL.</p></div></div>
+            <button class="action-button" id="run-normal" type="button">Consultar productos</button>
+            <div class="result-panel" id="normal-result" aria-live="polite"><p class="result-placeholder">Debe devolver el teclado y el mouse.</p></div>
+          </li>
+          <li class="demo-step">
+            <div class="step-intro"><span class="step-number">B</span><div><h3>Intento de alterar el SQL</h3><p>Envía <code>perifericos' OR '1'='1</code> como dato.</p></div></div>
+            <button class="action-button" id="run-protected" type="button">Probar consulta protegida</button>
+            <div class="result-panel" id="protected-result" aria-live="polite"><p class="result-placeholder">Debe devolver cero productos.</p></div>
+          </li>
+          <li class="demo-step rate-step">
+            <div class="step-intro"><span class="step-number">C</span><div><h3>Límite de solicitudes</h3><p>Envía solicitudes hasta recibir HTTP 429.</p></div></div>
+            <button class="action-button danger-action" id="run-limit" type="button">Ejecutar al final</button>
+            <div class="result-panel" id="limit-result" aria-live="polite"><p class="result-placeholder">Ejecute esta prueba después de las dos anteriores.</p></div>
+          </li>
+        </ol>
+      </section>
 
-        <div class="closing-note">
-          <strong>Conclusión de la demo</strong>
+      <section class="results-section" aria-labelledby="conclusion-title">
+        <div class="closing-note final-conclusion">
+          <strong id="conclusion-title">Conclusión para exponer</strong>
           <p>
-            Autofix preparó el cambio, pero el equipo decidió si era aceptable mediante el diff, las pruebas
-            y un nuevo análisis de seguridad.
+            CodeQL aportó profundidad y trazabilidad; Semgrep, velocidad; Copilot Autofix preparó la
+            corrección; y el equipo confirmó el resultado con revisión, pruebas y un nuevo análisis.
           </p>
         </div>
       </section>
     </main>
 
-    <footer>
-      <p>Grupo 3 · Universidad Ricardo Palma · Trabajo final de Seguridad y Protección Informática</p>
-    </footer>
+    <footer><p>Grupo 3 · Universidad Ricardo Palma · Seguridad y Protección Informática</p></footer>
   </body>
 </html>

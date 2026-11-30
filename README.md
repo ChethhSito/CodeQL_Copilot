@@ -58,8 +58,12 @@ $env:DATABASE_URL="postgresql://lab_user:lab_password@127.0.0.1:5433/codeql_lab"
 npm start
 ```
 
-Después abra `http://localhost:3000`. La página compara el código vulnerable
-con la corrección y permite ejecutar la demostración en este orden:
+Después abra `http://localhost:3000`. La página organiza la demostración oficial
+en los siete puntos del encargo: configuración de CodeQL, query QL propia,
+GitHub Actions, Copilot Autofix, comparación con Semgrep, pipeline combinado y
+métricas. También incluye las capturas obtenidas durante el laboratorio.
+
+Al final aparece una validación local complementaria en este orden:
 
 1. Consulta normal: devuelve el teclado y el mouse.
 2. Entrada que antes era peligrosa: devuelve cero productos porque el SQL está
