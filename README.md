@@ -95,6 +95,8 @@ la vulnerabilidad que necesita detectar la primera ejecución.
 
 ## Entregables finales
 
+- [Informe final simplificado en PDF](entregables/Informe_Final_Simplificado_CodeQL_Copilot_Autofix.pdf)
+- [Informe final simplificado editable](entregables/Informe_Final_Simplificado_CodeQL_Copilot_Autofix.docx)
 - [Informe técnico en PDF](entregables/Informe_Tecnico_CodeQL_Copilot_Autofix.pdf)
 - [Informe técnico editable](entregables/Informe_Tecnico_CodeQL_Copilot_Autofix.docx)
 - [Presentación editable](entregables/Presentacion_CodeQL_Copilot_Autofix_Grupo3.pptx)
