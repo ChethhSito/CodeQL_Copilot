@@ -6,4 +6,6 @@ node_modules/
 codeql-db/
 results/
 .qa*/
+.codex-ppt-build/
+.chart-data-*/
 
