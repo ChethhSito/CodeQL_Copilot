@@ -51,6 +51,18 @@ function createApp(pool) {
     res.json({ result });
   });
 
+  // DEMO DE VIDEO VULNERABLE: caso nuevo para que el PR muestre la alerta.
+  // Permanece deshabilitado por defecto y nunca debe habilitarse en producción.
+  app.get("/api/evaluate-video", (req, res) => {
+    if (process.env.ENABLE_EVAL_VIDEO !== "true") {
+      return res.status(404).json({ error: "Demo eval deshabilitada" });
+    }
+
+    const videoExpression = String(req.query.videoExpression || "0");
+    const videoResult = eval(videoExpression);
+    res.json({ result: videoResult });
+  });
+
   app.use((error, _req, res, _next) => {
     res.status(500).json({ error: "Error interno del laboratorio" });
   });

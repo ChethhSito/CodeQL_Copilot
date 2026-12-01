@@ -8,8 +8,8 @@
 - `main` conserva la consulta SQL parametrizada y la protección de rate limiting.
 - `demo-vulnerable-video` vuelve a construir la consulta SQL concatenando la
   entrada `category`.
-- El caso de `eval` permanece deshabilitado por defecto en ejecución, pero su
-  código puede ser detectado por las reglas estáticas.
+- La rama agrega `/api/evaluate-video` como un caso nuevo de `eval` para que el
+  pull request pueda mostrar la alerta. Permanece deshabilitado por defecto.
 - La prueba de seguridad falla antes de la corrección y deja de fallar después
   de aplicar el Autofix.
 
@@ -54,7 +54,8 @@ semgrep scan --config semgrep.yml src
 Hallazgos esperados:
 
 - `grupo3.javascript.sql-concatenado`: consulta SQL construida con entrada HTTP.
-- `grupo3.javascript.eval`: ejecución de texto mediante `eval`.
+- `grupo3.javascript.eval`: ejecución de texto mediante `eval`. Semgrep puede
+  mostrar el caso anterior y el nuevo caso agregado para el video.
 
 Semgrep detecta patrones rápidamente, pero este escaneo local no activa
 Copilot Autofix.
