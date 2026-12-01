@@ -24,7 +24,7 @@ function createApp(pool) {
     res.json({ status: "ok" });
   });
 
-  // LABORATORIO VULNERABLE: concatenar entrada externa permite SQL injection.
+  // Consulta segura: usar parámetros evita SQL injection.
   app.get("/api/products", async (req, res, next) => {
     try {
       const category = req.query.category || "general";
@@ -47,6 +47,18 @@ function createApp(pool) {
     const expression = String(req.query.expression || "0");
     const result = eval(expression);
     res.json({ result });
+  });
+
+  // DEMO DE VIDEO VULNERABLE: caso nuevo para que el PR muestre la alerta.
+  // Permanece deshabilitado por defecto y nunca debe habilitarse en producción.
+  app.get("/api/evaluate-video", (req, res) => {
+    if (process.env.ENABLE_EVAL_VIDEO !== "true") {
+      return res.status(404).json({ error: "Demo eval deshabilitada" });
+    }
+
+    const videoExpression = String(req.query.videoExpression || "0");
+    const videoResult = eval(videoExpression);
+    res.json({ result: videoResult });
   });
 
   app.use((error, _req, res, _next) => {
