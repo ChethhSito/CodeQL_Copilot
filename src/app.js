@@ -24,16 +24,14 @@ function createApp(pool) {
     res.json({ status: "ok" });
   });
 
-  // LABORATORIO VULNERABLE: concatenar entrada externa permite SQL injection.
+  // Consulta segura: usar parámetros evita SQL injection.
   app.get("/api/products", async (req, res, next) => {
     try {
       const category = req.query.category || "general";
       const sql =
-        "SELECT id, name, category, price FROM products WHERE category = '" +
-        category +
-        "' ORDER BY name";
+        "SELECT id, name, category, price FROM products WHERE category = $1 ORDER BY name";
 
-      const result = await pool.query(sql);
+      const result = await pool.query(sql, [category]);
       res.json({ products: result.rows });
     } catch (error) {
       next(error);
